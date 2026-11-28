@@ -72,7 +72,7 @@ export async function PATCH(request: NextRequest) {
   if (!session) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   const body = await request.json().catch(() => null);
   const mediaAction = z.object({
-    mediaAction: z.enum(["add", "delete"]),
+    mediaAction: z.enum(["add", "delete", "setCover"]),
     horseSlug: z.string().min(1),
     mediaId: z.string().optional(),
     type: z.enum(["PHOTO", "XRAY", "VIDEO_GENERAL", "VIDEO_COMPETITION", "VIDEO_TRAINING"]).optional(),
@@ -84,7 +84,15 @@ export async function PATCH(request: NextRequest) {
     try {
       const horse = await db.horse.findUnique({ where: { slug: mediaAction.data.horseSlug }, select: { id: true } });
       if (!horse) return NextResponse.json({ error: "Horse not found" }, { status: 404 });
-      if (mediaAction.data.mediaAction === "delete") {
+      if (mediaAction.data.mediaAction === "setCover") {
+        if (!mediaAction.data.mediaId) return NextResponse.json({ error: "Media ID is required" }, { status: 400 });
+        const selected = await db.media.findFirst({ where: { id: mediaAction.data.mediaId, horseId: horse.id, type: "PHOTO" }, select: { id: true } });
+        if (!selected) return NextResponse.json({ error: "Choose a photo belonging to this horse" }, { status: 400 });
+        await db.$transaction([
+          db.media.updateMany({ where: { horseId: horse.id }, data: { isCover: false } }),
+          db.media.update({ where: { id: selected.id }, data: { isCover: true } })
+        ]);
+      } else if (mediaAction.data.mediaAction === "delete") {
         if (!mediaAction.data.mediaId) return NextResponse.json({ error: "Media ID is required" }, { status: 400 });
         await db.media.delete({ where: { id: mediaAction.data.mediaId, horseId: horse.id } });
       } else {
