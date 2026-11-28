@@ -6,7 +6,7 @@ import { upload } from "@vercel/blob/client";
 import { HORSE_BREEDS } from "@/lib/horse-options";
 import { HEIGHT_BANDS } from "@/lib/levels";
 const input="w-full border border-charcoal-line bg-white px-3 py-2.5 text-sm text-charcoal";
-type Media={id:string;type:string;url:string;alt?:string|null};
+type Media={id:string;type:string;url:string;alt?:string|null;isCover?:boolean};
 type Horse=any;
 function Field({label,children}:{label:string;children:React.ReactNode}){return <label className="block"><span className="mb-1.5 block font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/55">{label}</span>{children}</label>}
 export default function EditHorsePage(){
