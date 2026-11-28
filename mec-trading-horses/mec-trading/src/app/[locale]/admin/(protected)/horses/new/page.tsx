@@ -69,7 +69,7 @@ export default function NewHorsePage() {
     if (!res.ok) {
       setSaving(false);
       const data = await res.json().catch(() => null);
-      setError(typeof data?.error === "string" ? data.error : "Could not save this horse — check the required fields and try again.");
+      setError(typeof data?.error === "string" ? data.error : "Could not save this horse. Please try again.");
       return;
     }
 
@@ -123,22 +123,24 @@ export default function NewHorsePage() {
 
       <form onSubmit={onSubmit} className="mt-8 space-y-10">
         <section className="grid gap-5 sm:grid-cols-2">
-          <Field label="Horse Name (English)"><input required name="nameEn" className={inputClass} /></Field>
-          <Field label="Breed"><select required name="breed" className={inputClass} defaultValue=""><option value="" disabled>Select breed</option>{HORSE_BREEDS.map((breed) => <option key={breed} value={breed}>{breed}</option>)}</select></Field>
+          <Field label="Horse Name (English)"><input name="nameEn" className={inputClass} /></Field>
+          <Field label="Breed"><select name="breed" className={inputClass} defaultValue=""><option value="">Select breed (optional)</option>{HORSE_BREEDS.map((breed) => <option key={breed} value={breed}>{breed}</option>)}</select></Field>
 
           <Field label="Sex">
-            <select required name="sex" className={inputClass}>
+            <select name="sex" className={inputClass} defaultValue="">
+              <option value="">Select sex (optional)</option>
               <option value="MARE">Mare</option>
               <option value="STALLION">Stallion</option>
               <option value="GELDING">Gelding</option>
             </select>
           </Field>
-          <Field label="Date of Birth"><input required type="date" name="dateOfBirth" className={inputClass} /></Field>
+          <Field label="Date of Birth"><input type="date" name="dateOfBirth" className={inputClass} /></Field>
 
           <Field label="Height at withers (m)"><input type="number" name="heightCm" inputMode="decimal" min="0.8" max="2.5" step="0.01" placeholder="1.66" className={inputClass} /><span className="text-xs text-charcoal/45">Enter metres, e.g. 1.66. Saved as 166 cm.</span></Field>
 
           <Field label="Jumping height (level offered at)">
-            <select required name="jumpHeightCm" className={inputClass} defaultValue="130">
+            <select name="jumpHeightCm" className={inputClass} defaultValue="">
+              <option value="">Select jumping height (optional)</option>
               {HEIGHT_BANDS.map((b) => (
                 <option key={b.id} value={Number(b.id)}>{b.label}</option>
               ))}
@@ -157,7 +159,7 @@ export default function NewHorsePage() {
             </select>
           </Field>
 
-          <Field label="Location"><input required name="locationLabel" className={inputClass} defaultValue="Brittany, France" /></Field>
+          <Field label="Location"><input name="locationLabel" className={inputClass} placeholder="Enter location (optional)" /></Field>
           <Field label="Status">
             <select name="status" className={inputClass} defaultValue="AVAILABLE">
               <option value="AVAILABLE">Available</option>
