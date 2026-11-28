@@ -12,7 +12,7 @@ const HorseInputSchema = z.object({
   sex: z.enum(["MARE", "STALLION", "GELDING"]),
   dateOfBirth: z.string().min(1),
   heightCm: optionalNumber,
-  color: z.string().trim().min(1),
+  color: z.string().trim().optional().default("Not specified"),
   jumpHeightCm: z.coerce.number().int().min(80).max(170),
   isYoungHorse: z.coerce.boolean().optional(),
   maxHeightJumpedCm: optionalNumber,
