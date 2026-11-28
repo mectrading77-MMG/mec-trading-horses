@@ -27,6 +27,8 @@ export default function NewHorsePage() {
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [selectedPhotos, setSelectedPhotos] = useState<File[]>([]);
+  const [coverPhotoIndex, setCoverPhotoIndex] = useState(0);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,9 +40,9 @@ export default function NewHorsePage() {
     const videos = Array.from((formElement.elements.namedItem("videos") as HTMLInputElement | null)?.files ?? []);
     const xrays = Array.from((formElement.elements.namedItem("xrays") as HTMLInputElement | null)?.files ?? []);
     const files = [
-      ...photos.map((file) => ({ file, type: "PHOTO" as const })),
-      ...videos.map((file) => ({ file, type: "VIDEO_GENERAL" as const })),
-      ...xrays.map((file) => ({ file, type: "XRAY" as const }))
+      ...photos.map((file, index) => ({ file, type: "PHOTO" as const, isCover: index === coverPhotoIndex })),
+      ...videos.map((file) => ({ file, type: "VIDEO_GENERAL" as const, isCover: false })),
+      ...xrays.map((file) => ({ file, type: "XRAY" as const, isCover: false }))
     ];
     const maxBytes = 100 * 1024 * 1024;
     const oversized = files.find(({ file }) => file.size > maxBytes);
@@ -97,7 +99,7 @@ export default function NewHorsePage() {
           const mediaResponse = await fetch("/api/admin/horses", {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ mediaAction: "add", horseSlug, type, url: blob.url })
+            body: JSON.stringify({ mediaAction: "add", horseSlug, type, url: blob.url, isCover: type === "PHOTO" && files[index].isCover })
           });
           const mediaData = await mediaResponse.json().catch(() => null);
           if (!mediaResponse.ok) {
@@ -206,7 +208,8 @@ export default function NewHorsePage() {
           <p className="mt-1 text-xs text-charcoal/55">Select files directly from your device. They will upload to the media store and be attached to this horse after it is created.</p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
             <Field label="Photos (JPG, PNG, WebP, AVIF)">
-              <input type="file" name="photos" multiple accept="image/jpeg,image/png,image/webp,image/avif" className={inputClass} />
+              <input type="file" name="photos" multiple accept="image/jpeg,image/png,image/webp,image/avif" className={inputClass} onChange={(event) => { setSelectedPhotos(Array.from(event.target.files ?? [])); setCoverPhotoIndex(0); }} />
+              {selectedPhotos.length > 0 && <div className="sm:col-span-2"><label className={labelClass}>Select cover photo</label><select value={coverPhotoIndex} onChange={(event) => setCoverPhotoIndex(Number(event.target.value))} className={`${inputClass} mt-1`}>{selectedPhotos.map((file, index) => <option key={`${file.name}-${index}`} value={index}>{file.name}{index === 0 ? " (first photo)" : ""}</option>)}</select><p className="mt-1 text-xs text-charcoal/45">This photo will be used as the horse cover across the catalogue and homepage.</p></div>}
             </Field>
             <Field label="Videos (MP4, WebM, MOV)">
               <input type="file" name="videos" multiple accept="video/mp4,video/webm,video/quicktime" className={inputClass} />
