@@ -4,7 +4,7 @@ import { useState } from "react";
 import { upload } from "@vercel/blob/client";
 import { useRouter, useParams } from "next/navigation";
 import { HEIGHT_BANDS } from "@/lib/levels";
-import { HORSE_BREEDS, HORSE_COLOURS } from "@/lib/horse-options";
+import { HORSE_BREEDS } from "@/lib/horse-options";
 
 const inputClass =
   "w-full border border-charcoal-line bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40 focus:border-gold";
@@ -136,7 +136,6 @@ export default function NewHorsePage() {
           <Field label="Date of Birth"><input required type="date" name="dateOfBirth" className={inputClass} /></Field>
 
           <Field label="Height at withers (m)"><input type="number" name="heightCm" inputMode="decimal" min="0.8" max="2.5" step="0.01" placeholder="1.66" className={inputClass} /><span className="text-xs text-charcoal/45">Enter metres, e.g. 1.66. Saved as 166 cm.</span></Field>
-          <Field label="Color"><select required name="color" className={inputClass} defaultValue=""><option value="" disabled>Select coat colour</option>{HORSE_COLOURS.map((colour) => <option key={colour} value={colour}>{colour}</option>)}</select></Field>
 
           <Field label="Jumping height (level offered at)">
             <select required name="jumpHeightCm" className={inputClass} defaultValue="130">
