@@ -165,7 +165,6 @@ export default async function HorseDetailPage({
                 {[
                   [dict.horse.breed, horse.breed],
                   [dict.horse.sex, dict.horse.sexLabel[horse.sex]],
-                  [dict.detail.dateOfBirth, new Date(horse.dateOfBirth).toLocaleDateString(params.locale)],
                   [dict.horse.age, `${ageFromDob(horse.dateOfBirth)} ${dict.horse.years}`],
                   [dict.horse.height, horse.heightCm ? heightHands(horse.heightCm) : "—"],
                   [dict.detail.color, horse.color],
