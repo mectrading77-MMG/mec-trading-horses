@@ -79,12 +79,6 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
               <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.level}</dt>
               <dd className="mt-1 text-sm leading-snug text-charcoal">{formatJumpHeight(horse.jumpHeightCm)}</dd>
             </div>
-            {horse.competitionLevel && (
-              <div className="min-w-0">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.detail.competitionLevel}</dt>
-                <dd className="mt-1 break-words text-sm leading-snug text-charcoal">{horse.competitionLevel}</dd>
-              </div>
-            )}
             <div className="min-w-0">
               <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.location}</dt>
               <dd className="mt-1 break-words text-sm leading-snug text-charcoal">{horse.locationLabel}</dd>
