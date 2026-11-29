@@ -1,13 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import type { Horse, Locale } from "@/types/horse";
 import { ageFromDob, formatPriceRange } from "@/lib/horses";
 import { formatJumpHeight } from "@/lib/levels";
-import HorsePreview from "@/components/HorsePreview";
 import InquiryOptions from "@/components/InquiryOptions";
 import FavoriteStar from "@/components/FavoriteStar";
 
@@ -15,21 +12,6 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
   const cover = horse.media.find((m) => m.isCover) ?? horse.media[0];
   const price = formatPriceRange(horse.priceAmount, horse.priceCurrency, horse.priceOnRequest, locale);
   const t = horse.translations[locale] ?? horse.translations.en;
-
-  const ref = useRef<HTMLAnchorElement>(null);
-  const [anchor, setAnchor] = useState<DOMRect | null>(null);
-  const [canHover, setCanHover] = useState(false);
-
-  // Only pointer devices get the floating preview; touch users tap straight through.
-  useEffect(() => {
-    setCanHover(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-  }, []);
-
-  const show = () => {
-    if (!canHover || !ref.current) return;
-    setAnchor(ref.current.getBoundingClientRect());
-  };
-  const hide = () => setAnchor(null);
 
   const statusClass =
     horse.status === "AVAILABLE"
@@ -46,16 +28,9 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
       : "bg-[#FF2B2B]";
 
   return (
-    <>
-      <div className="relative">
-      <Link
-        ref={ref}
+    <Link
         href={`/${locale}/horses-for-sale/${horse.slug}`}
         className="group block"
-        onMouseEnter={show}
-        onMouseLeave={hide}
-        onFocus={show}
-        onBlur={hide}
       >
         <div className="relative aspect-[4/5] overflow-hidden bg-charcoal-soft">
           <FavoriteStar horseId={horse.id} />
@@ -126,12 +101,6 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
             <InquiryOptions horseName={t.name} label={dict.horse.inquireHorse} />
           </div>
         </div>
-      </Link>
-      </div>
-
-      {anchor &&
-        typeof document !== "undefined" &&
-        createPortal(<HorsePreview horse={horse} locale={locale} dict={dict} anchor={anchor} />, document.body)}
-    </>
+    </Link>
   );
 }
