@@ -77,38 +77,56 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
           </span>
         </div>
 
-        <div className="mt-4 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(220px,0.9fr)] sm:items-start sm:gap-6 lg:gap-8">
-          <div className="min-w-0">
-            <h3 className="min-h-[2.25em] break-words font-display text-[clamp(1.45rem,2vw,1.9rem)] italic leading-[1.12] text-charcoal">
+        <div className="mt-4 space-y-4">
+          <div className="flex min-w-0 flex-col gap-2 border-b border-charcoal-line/70 pb-3 sm:flex-row sm:items-start sm:justify-between">
+            <h3 className="min-w-0 break-words font-display text-[clamp(1.45rem,2vw,1.9rem)] italic leading-[1.12] text-charcoal">
               {t.name}
             </h3>
-            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-relaxed text-charcoal/65">
-              <span>{horse.breed}</span>
-              <span aria-hidden="true" className="text-gold/70">·</span>
-              <span>{dict.horse.sexLabel[horse.sex]}</span>
-              <span aria-hidden="true" className="text-gold/70">·</span>
-              <span>{ageFromDob(horse.dateOfBirth)} {dict.horse.years}</span>
-            </div>
-            {horse.highlights[0] && (
-              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-charcoal/60">
-                {horse.highlights[0]}
-              </p>
-            )}
-            <p className="mt-3 break-words font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-charcoal/45">
-              {horse.locationLabel}
-            </p>
-          </div>
-          <div className="flex min-w-0 flex-col items-stretch border-t border-charcoal-line/70 pt-3 text-left sm:items-end sm:border-l sm:border-t-0 sm:pt-0 sm:pl-5 sm:text-right">
-            <p className="whitespace-nowrap font-display text-xl leading-tight tabular-nums text-gold sm:text-2xl">
+            <p className="shrink-0 font-display text-lg leading-tight tabular-nums text-gold sm:text-right sm:text-xl">
               {price ?? "—"}
             </p>
-            <div className="mt-2 w-full sm:flex sm:justify-end">
-              <InquiryOptions horseName={t.name} label={dict.horse.inquireHorse} />
+          </div>
+
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
+            <div className="min-w-0">
+              <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.breed}</dt>
+              <dd className="mt-1 break-words text-sm leading-snug text-charcoal">{horse.breed}</dd>
             </div>
+            <div className="min-w-0">
+              <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.sex}</dt>
+              <dd className="mt-1 text-sm leading-snug text-charcoal">{dict.horse.sexLabel[horse.sex]}</dd>
+            </div>
+            <div className="min-w-0">
+              <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.years}</dt>
+              <dd className="mt-1 text-sm leading-snug text-charcoal">{ageFromDob(horse.dateOfBirth)} {dict.horse.years}</dd>
+            </div>
+            <div className="min-w-0">
+              <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.level}</dt>
+              <dd className="mt-1 text-sm leading-snug text-charcoal">{formatJumpHeight(horse.jumpHeightCm)}</dd>
+            </div>
+            {horse.competitionLevel && (
+              <div className="min-w-0">
+                <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.detail.competitionLevel}</dt>
+                <dd className="mt-1 break-words text-sm leading-snug text-charcoal">{horse.competitionLevel}</dd>
+              </div>
+            )}
+            <div className="min-w-0">
+              <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.location}</dt>
+              <dd className="mt-1 break-words text-sm leading-snug text-charcoal">{horse.locationLabel}</dd>
+            </div>
+          </dl>
+
+          {horse.highlights[0] && (
+            <p className="border-s-2 border-gold ps-3 text-sm leading-relaxed text-charcoal/65">
+              {horse.highlights[0]}
+            </p>
+          )}
+
+          <div className="border-t border-charcoal-line/70 pt-3">
+            <InquiryOptions horseName={t.name} label={dict.horse.inquireHorse} />
           </div>
         </div>
       </Link>
-      <FavoriteStar horseId={horse.id} />
       </div>
 
       {anchor &&
