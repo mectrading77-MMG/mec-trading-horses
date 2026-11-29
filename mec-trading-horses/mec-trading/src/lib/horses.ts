@@ -120,8 +120,13 @@ export async function featuredStory() {
 
 export function ageFromDob(dob: string) {
   const birth = new Date(dob);
-  const diff = Date.now() - birth.getTime();
-  return Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+  const birthdayNotReached =
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate());
+  if (birthdayNotReached) age -= 1;
+  return Math.max(0, age);
 }
 
 export function formatMoneyK(amount: number, currency: string, locale: Locale) {
