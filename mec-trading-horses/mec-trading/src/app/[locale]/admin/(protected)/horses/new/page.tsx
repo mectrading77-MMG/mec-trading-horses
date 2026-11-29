@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { upload } from "@vercel/blob/client";
 import { useRouter, useParams } from "next/navigation";
-import { HEIGHT_BANDS } from "@/lib/levels";
+import { CATALOG_HEIGHT_BANDS } from "@/lib/levels";
 import { HORSE_BREEDS } from "@/lib/horse-options";
 
 const inputClass =
@@ -141,10 +141,9 @@ export default function NewHorsePage() {
           <Field label="Jumping height (level offered at)">
             <select name="jumpHeightCm" className={inputClass} defaultValue="">
               <option value="">Select jumping height (optional)</option>
-              {HEIGHT_BANDS.map((b) => (
-                <option key={b.id} value={Number(b.id)}>{b.label}</option>
+              {CATALOG_HEIGHT_BANDS.map((b) => (
+                <option key={b.id} value={b.minCm}>{b.label}</option>
               ))}
-              <option value="YOUNG_HORSE">Young Horse / Jeunes chevaux</option>
             </select>
           </Field>
           <Field label="Highest height jumped (cm)"><input type="number" name="maxHeightJumpedCm" className={inputClass} /></Field>
