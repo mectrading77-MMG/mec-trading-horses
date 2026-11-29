@@ -21,7 +21,7 @@ export default function CatalogClient({
   initialSearch?: string;
   initialYoungHorses?: boolean;
 }) {
-  const [level, setLevel] = useState(CATALOG_HEIGHT_BANDS.some((b) => b.id === initialLevel) ? (initialLevel as string) : "");
+  const [level, setLevel] = useState(initialLevel === YOUNG_HORSE_LEVEL.id || CATALOG_HEIGHT_BANDS.some((b) => b.id === initialLevel) ? (initialLevel as string) : "");
   const [youngHorsesOnly, setYoungHorsesOnly] = useState(Boolean(initialYoungHorses));
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [search, setSearch] = useState(initialSearch ?? "");
