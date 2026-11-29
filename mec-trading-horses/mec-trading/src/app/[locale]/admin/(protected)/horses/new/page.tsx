@@ -58,9 +58,7 @@ export default function NewHorsePage() {
     );
     const heightMeters = String(payload.heightCm ?? "").trim();
     payload.heightCm = heightMeters === "" ? "" : String(Math.round(Number(heightMeters.replace(",", ".")) * 100));
-    const selectedJumpLevel = String(payload.jumpHeightCm ?? "130");
-    payload.isYoungHorse = selectedJumpLevel === "YOUNG_HORSE";
-    if (selectedJumpLevel === "YOUNG_HORSE") payload.jumpHeightCm = "80";
+    payload.isYoungHorse = form.get("isYoungHorse") === "on";
 
     const res = await fetch("/api/admin/horses", {
       method: "POST",
