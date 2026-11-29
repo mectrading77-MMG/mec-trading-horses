@@ -11,16 +11,18 @@ export default function CatalogClient({
   locale,
   dict,
   initialLevel,
-  initialSearch
+  initialSearch,
+  initialYoungHorses
 }: {
   horses: Horse[];
   locale: Locale;
   dict: any;
   initialLevel?: string;
   initialSearch?: string;
+  initialYoungHorses?: boolean;
 }) {
   const [level, setLevel] = useState(HEIGHT_BANDS.some((b) => b.id === initialLevel) ? (initialLevel as string) : "");
-  const [youngHorsesOnly, setYoungHorsesOnly] = useState(false);
+  const [youngHorsesOnly, setYoungHorsesOnly] = useState(Boolean(initialYoungHorses));
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [search, setSearch] = useState(initialSearch ?? "");
   const [breed, setBreed] = useState("");
