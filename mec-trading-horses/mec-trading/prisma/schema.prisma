@@ -59,6 +59,7 @@ model Horse {
   competitionLevel  String?
   registrationNo    String?
   passportNo        String?
+  askingPriceAmount Int?
   priceAmount       Int?
   priceCurrency     String        @default("EUR")
   priceOnRequest    Boolean       @default(false)
