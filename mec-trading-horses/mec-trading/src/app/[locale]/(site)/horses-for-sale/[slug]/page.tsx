@@ -10,7 +10,7 @@ import TrustBadges from "@/components/TrustBadges";
 import ContactForm from "@/components/ContactForm";
 import SectionHeading from "@/components/SectionHeading";
 import XrayViewer from "@/components/XrayViewer";
-import { formatJumpHeight } from "@/lib/levels";
+import { catalogBandFor } from "@/lib/levels";
 import { localizedAlternates } from "@/lib/seo";
 import InquiryOptions from "@/components/InquiryOptions";
 import ShareHorseButton from "@/components/ShareHorseButton";
@@ -122,7 +122,7 @@ export default async function HorseDetailPage({
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="eyebrow">
-                  {dict.horse.discipline} · {formatJumpHeight(horse.jumpHeightCm)}
+                  {dict.horse.discipline} · {catalogBandFor(horse.jumpHeightCm).label}
                 </p>
                 <h1 className="mt-2 font-display text-4xl italic text-charcoal">{t.name}</h1>
                 <p className="mt-3 max-w-xl text-charcoal/70">{t.positioning}</p>
