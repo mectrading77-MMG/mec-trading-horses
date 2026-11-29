@@ -84,6 +84,7 @@ export interface Horse {
   competitionLevel?: string;
   registrationNo?: string;
   passportNo?: string;
+  askingPriceAmount?: number;
   priceAmount?: number;
   priceCurrency: string;
   priceOnRequest: boolean;
