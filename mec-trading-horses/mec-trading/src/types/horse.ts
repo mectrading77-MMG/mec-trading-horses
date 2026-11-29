@@ -79,6 +79,7 @@ export interface Horse {
   heightCm?: number;
   color: string;
   jumpHeightCm: number;
+  isYoungHorse?: boolean;
   maxHeightJumpedCm?: number;
   competitionLevel?: string;
   registrationNo?: string;
