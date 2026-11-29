@@ -23,6 +23,8 @@ export const HEIGHT_BANDS: HeightBand[] = [
 ];
 
 /** Catalogue bands: combine 0.80 m through 1.15 m into one selectable range. */
+export const YOUNG_HORSE_LEVEL = { id: "young-horse", label: "Young Horse" } as const;
+
 export const CATALOG_HEIGHT_BANDS: HeightBand[] = [
   { id: "80-115", minCm: 80, maxCm: 117, label: "0.80–1.15 m" },
   ...HEIGHT_BANDS.filter((band) => band.minCm > 117)
