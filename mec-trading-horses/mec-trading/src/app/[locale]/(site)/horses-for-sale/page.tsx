@@ -15,9 +15,9 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
     ar: "خيول قفز حواجز للبيع في أوروبا",
   };
   const descriptions: Record<Locale, string> = {
-    en: "Browse show jumping horses for sale at MEC Horses in France. Explore sport horses by age, height, competition level and experience.",
-    fr: "Découvrez les chevaux de saut d’obstacles proposés par MEC Horses en France. Filtrez par âge, taille, niveau et expérience sportive.",
-    ar: "تصفح خيول قفز الحواجز المعروضة لدى MEC Horses في فرنسا، وابحث حسب العمر والارتفاع والمستوى والخبرة الرياضية.",
+    en: "Browse show jumping horses for sale at MEC Horses in France. Explore sport horses by age, jumping height and breed.",
+    fr: "Découvrez les chevaux de saut d’obstacles proposés par MEC Horses en France. Filtrez par âge, hauteur de saut et race.",
+    ar: "تصفح خيول قفز الحواجز المعروضة لدى MEC Horses في فرنسا، وابحث حسب العمر وارتفاع القفز والسلالة.",
   };
   return { title: titles[params.locale], description: descriptions[params.locale], alternates: localizedAlternates(params.locale, "/horses-for-sale") };
 }
