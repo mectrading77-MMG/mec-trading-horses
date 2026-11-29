@@ -62,8 +62,8 @@ export default function NewHorsePage() {
     payload.isYoungHorse = selectedJumpHeight === "YOUNG_HORSE" || form.get("isYoungHorse") === "on";
     if (selectedJumpHeight === "YOUNG_HORSE") payload.jumpHeightCm = "";
     const ageYears = Number(form.get("ageYears"));
-    const birthDate = new Date();
-    birthDate.setFullYear(birthDate.getFullYear() - ageYears);
+    const today = new Date();
+    const birthDate = new Date(Date.UTC(today.getUTCFullYear() - ageYears, today.getUTCMonth(), today.getUTCDate()));
     payload.dateOfBirth = birthDate.toISOString();
 
     const res = await fetch("/api/admin/horses", {
