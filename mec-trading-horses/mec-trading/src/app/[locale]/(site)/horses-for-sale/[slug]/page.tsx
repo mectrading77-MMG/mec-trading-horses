@@ -133,7 +133,7 @@ export default async function HorseDetailPage({
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="eyebrow">
-                  {dict.horse.discipline} · {catalogBandFor(horse.jumpHeightCm).label}
+                  {dict.horse.discipline} · {horse.isYoungHorse ? "Young Horse" : catalogBandFor(horse.jumpHeightCm).label}
                 </p>
                 <h1 className="mt-2 font-display text-4xl italic text-charcoal">{t.name}</h1>
                 <p className="mt-3 max-w-xl text-charcoal/70">{t.positioning}</p>
