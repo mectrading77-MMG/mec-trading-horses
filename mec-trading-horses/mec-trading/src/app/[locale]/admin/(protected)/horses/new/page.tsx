@@ -150,8 +150,6 @@ export default function NewHorsePage() {
               ))}
             </select>
           </Field>
-          <Field label="Highest height jumped (cm)"><input type="number" name="maxHeightJumpedCm" className={inputClass} /></Field>
-          <Field label="Competition Level"><input name="competitionLevel" className={inputClass} /></Field>
 
           <Field label="Asking Price (admin only)"><input type="number" name="askingPriceAmount" className={inputClass} /></Field>
           <Field label="Selling Price (shown in catalogue)"><input type="number" name="priceAmount" className={inputClass} /></Field>
