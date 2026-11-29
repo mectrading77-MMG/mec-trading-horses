@@ -164,6 +164,17 @@ export async function PATCH(request: NextRequest) {
     console.error("Horse update failed:", error);
     return NextResponse.json({ error: "Horse not found or database unavailable" }, { status: 500 });
   }
+}
+
+export async function POST(request: NextRequest) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
+  const body = await request.json().catch(() => null);
+  const parsed = HorseInputSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
+  const data = parsed.data;
+  const baseSlug = slugify(data.nameEn);
+  const slug = baseSlug || `horse-${Date.now()}`;
 
   try {
     const horse = await db.horse.create({
