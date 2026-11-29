@@ -74,7 +74,6 @@ export default async function HorseDetailPage({
       { "@type": "PropertyValue", name: "Sex", value: horse.sex },
       { "@type": "PropertyValue", name: "Colour", value: horse.color },
       ...(horse.heightCm ? [{ "@type": "PropertyValue", name: "Height", value: `${horse.heightCm} cm` }] : []),
-      ...(horse.competitionLevel ? [{ "@type": "PropertyValue", name: "Competition level", value: horse.competitionLevel }] : [])
     ],
     ...(horse.priceAmount !== undefined && !horse.priceOnRequest
       ? {
@@ -169,7 +168,6 @@ export default async function HorseDetailPage({
                   [dict.horse.height, horse.heightCm ? heightHands(horse.heightCm) : "—"],
                   [dict.detail.color, horse.color],
                   [dict.horse.location, horse.locationLabel],
-                  ...(horse.competitionLevel ? [[dict.detail.competitionLevel, horse.competitionLevel]] : []),
                   ...(horse.registrationNo ? [[dict.detail.registration, horse.registrationNo]] : [])
                 ].map(([label, value]) => (
                   <div key={label as string}>
