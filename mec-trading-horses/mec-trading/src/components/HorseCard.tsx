@@ -48,7 +48,7 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
             {dict.horse.statusLabel[horse.status]}
           </span>
           <span className="absolute bottom-4 left-4 bg-ivory/95 px-3 py-1 font-display text-sm italic text-charcoal">
-            {catalogBandFor(horse.jumpHeightCm).label}
+            {horse.isYoungHorse ? "Young Horse" : catalogBandFor(horse.jumpHeightCm).label}
           </span>
         </div>
 
@@ -77,7 +77,7 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
             </div>
             <div className="min-w-0">
               <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.level}</dt>
-              <dd className="mt-1 text-sm leading-snug text-charcoal">{catalogBandFor(horse.jumpHeightCm).label}</dd>
+              <dd className="mt-1 text-sm leading-snug text-charcoal">{horse.isYoungHorse ? "Young Horse" : catalogBandFor(horse.jumpHeightCm).label}</dd>
             </div>
             <div className="min-w-0">
               <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.location}</dt>
