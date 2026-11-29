@@ -58,7 +58,9 @@ export default function NewHorsePage() {
     );
     const heightMeters = String(payload.heightCm ?? "").trim();
     payload.heightCm = heightMeters === "" ? "" : String(Math.round(Number(heightMeters.replace(",", ".")) * 100));
-    payload.isYoungHorse = form.get("isYoungHorse") === "on";
+    const selectedJumpHeight = String(form.get("jumpHeightCm") ?? "");
+    payload.isYoungHorse = selectedJumpHeight === "YOUNG_HORSE" || form.get("isYoungHorse") === "on";
+    if (selectedJumpHeight === "YOUNG_HORSE") payload.jumpHeightCm = "";
     const ageYears = Number(form.get("ageYears"));
     const birthDate = new Date();
     birthDate.setFullYear(birthDate.getFullYear() - ageYears);
@@ -145,6 +147,7 @@ export default function NewHorsePage() {
           <Field label="Jumping height (Classe)">
             <select name="jumpHeightCm" className={inputClass} defaultValue="">
               <option value="">Select jumping height (optional)</option>
+              <option value="YOUNG_HORSE">Young Horse</option>
               {CATALOG_HEIGHT_BANDS.map((b) => (
                 <option key={b.id} value={b.minCm}>{b.label}</option>
               ))}
