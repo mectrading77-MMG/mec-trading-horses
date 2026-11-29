@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
-import { ageFromDob } from "@/lib/horses";
+import { ageFromDob, formatMoneyK } from "@/lib/horses";
 
 type AdminHorse = {
   id: string; slug: string; breed: string; sex: string; dateOfBirth: string;
-  jumpHeightCm: number; priceAmount: number | null; priceCurrency: string;
+  jumpHeightCm: number; priceAmount: number | null; askingPriceAmount: number | null; priceCurrency: string;
   priceOnRequest: boolean; status: string; featuredOnHome: boolean;
   translations: { locale: string; name: string }[];
   media: { id: string; type: string; url: string }[];
@@ -90,7 +90,7 @@ export default function HorseManager() {
         <div className="overflow-x-auto border border-charcoal-line bg-white">
           <table className="w-full min-w-[1050px] border-collapse text-sm">
             <thead><tr className="border-b border-charcoal-line bg-ivory-dim font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/50">
-              <th className="px-4 py-3 text-left">Name</th><th className="px-4 py-3 text-left">Breed</th><th className="px-4 py-3 text-left">Age</th><th className="px-4 py-3 text-left">Level</th><th className="px-4 py-3 text-left">Price</th><th className="px-4 py-3 text-left">Status</th><th className="px-4 py-3 text-left">Media</th><th className="px-4 py-3 text-right">Actions</th>
+              <th className="px-4 py-3 text-left">Name</th><th className="px-4 py-3 text-left">Breed</th><th className="px-4 py-3 text-left">Age</th><th className="px-4 py-3 text-left">Level</th><th className="px-4 py-3 text-left">Asking Price (Admin)</th><th className="px-4 py-3 text-left">Selling Price</th><th className="px-4 py-3 text-left">Status</th><th className="px-4 py-3 text-left">Media</th><th className="px-4 py-3 text-right">Actions</th>
             </tr></thead>
             <tbody>{visibleHorses.map((horse) => {
               const name = horse.translations.find((t) => t.locale === locale)?.name ?? horse.translations.find((t) => t.locale === "en")?.name ?? horse.slug;
@@ -100,7 +100,7 @@ export default function HorseManager() {
                 <td className="px-4 py-3 text-charcoal/70">{horse.breed}</td>
                 <td className="px-4 py-3 text-charcoal/70">{ageFromDob(horse.dateOfBirth)} years</td>
                 <td className="px-4 py-3 text-charcoal/70">{horse.jumpHeightCm} cm</td>
-                <td className="px-4 py-3 text-charcoal/70">{horse.priceOnRequest || horse.priceAmount == null ? "On request" : new Intl.NumberFormat(locale, { style: "currency", currency: horse.priceCurrency, maximumFractionDigits: 0 }).format(horse.priceAmount)}</td>
+                <td className="px-4 py-3 text-charcoal/70">{horse.askingPriceAmount == null ? "—" : formatMoneyK(horse.askingPriceAmount, horse.priceCurrency, locale as "en" | "fr" | "ar")}</td><td className="px-4 py-3 text-charcoal/70">{horse.priceOnRequest || horse.priceAmount == null ? "On request" : formatMoneyK(horse.priceAmount, horse.priceCurrency, locale as "en" | "fr" | "ar")}</td>
                 <td className="px-4 py-3"><span className="text-xs font-medium">{archived ? "Sold Archived" : horse.status}</span></td>
                 <td className="px-4 py-3 text-charcoal/70">{horse.media.length}</td>
                 <td className="px-4 py-3"><div className="flex justify-end gap-3">
