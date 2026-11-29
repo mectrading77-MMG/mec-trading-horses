@@ -148,7 +148,7 @@ export default function SelectionExplorer({
               <div className="mt-4 flex flex-wrap gap-x-7 gap-y-3">
                 <div>
                   <div className="font-mono text-[9px] uppercase tracking-eyebrow text-charcoal/40">{dict.horse.level}</div>
-                  <div className="whitespace-nowrap text-sm">{formatJumpHeight(horse.jumpHeightCm)}</div>
+                  <div className="whitespace-nowrap text-sm">{catalogBandFor(horse.jumpHeightCm).label}</div>
                 </div>
                 {horse.maxHeightJumpedCm && (
                   <div>
