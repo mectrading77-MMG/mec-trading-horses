@@ -149,7 +149,7 @@ export default function NewHorsePage() {
               <option value="">Select jumping height (optional)</option>
               <option value="YOUNG_HORSE">Young Horse</option>
               {CATALOG_HEIGHT_BANDS.map((b) => (
-                <option key={b.id} value={b.minCm}>{b.label}</option>
+                <option key={b.id} value={Number(b.id.split("-")[0])}>{b.label}</option>
               ))}
             </select>
           </Field>
