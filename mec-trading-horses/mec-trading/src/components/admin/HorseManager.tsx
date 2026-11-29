@@ -100,7 +100,7 @@ export default function HorseManager() {
                 <td className="px-4 py-3 font-display italic text-charcoal"><Link href={`/${locale}/admin/horses/${encodeURIComponent(horse.slug)}`} className="inline-flex min-h-10 items-center text-gold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">{name}</Link></td>
                 <td className="px-4 py-3 text-charcoal/70">{horse.breed}</td>
                 <td className="px-4 py-3 text-charcoal/70">{ageFromDob(horse.dateOfBirth)} years</td>
-                <td className="px-4 py-3 text-charcoal/70">{catalogBandFor(Number(horse.jumpHeightCm)).label}</td>
+                <td className="px-4 py-3 text-charcoal/70">{horse.isYoungHorse ? "Young Horse" : catalogBandFor(Number(horse.jumpHeightCm)).label}</td>
                 <td className="px-4 py-3 text-charcoal/70">{horse.askingPriceAmount == null ? "—" : formatMoneyK(horse.askingPriceAmount, horse.priceCurrency, locale as "en" | "fr" | "ar")}</td><td className="px-4 py-3 text-charcoal/70">{horse.priceOnRequest || horse.priceAmount == null ? "On request" : formatMoneyK(horse.priceAmount, horse.priceCurrency, locale as "en" | "fr" | "ar")}</td>
                 <td className="px-4 py-3"><span className="text-xs font-medium">{archived ? "Sold Archived" : horse.status}</span></td>
                 <td className="px-4 py-3 text-charcoal/70">{horse.media.length}</td>
