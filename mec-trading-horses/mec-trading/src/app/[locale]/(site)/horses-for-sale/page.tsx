@@ -27,7 +27,7 @@ export default async function HorsesForSalePage({
   searchParams
 }: {
   params: { locale: Locale };
-  searchParams: { level?: string; search?: string };
+  searchParams: { level?: string; search?: string; youngHorses?: string };
 }) {
   const dict = await getDictionary(params.locale);
   const horses = await listHorses();
@@ -53,6 +53,7 @@ export default async function HorsesForSalePage({
         dict={dict}
         initialLevel={searchParams.level}
         initialSearch={searchParams.search}
+        initialYoungHorses={searchParams.youngHorses === "true"}
       />
     </div>
   );
