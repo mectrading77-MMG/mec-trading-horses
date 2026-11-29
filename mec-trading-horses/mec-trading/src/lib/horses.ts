@@ -49,7 +49,6 @@ export async function listHorses() {
         competitionLevel: record.competitionLevel ?? undefined,
         registrationNo: record.registrationNo ?? undefined,
         passportNo: record.passportNo ?? undefined,
-        askingPriceAmount: record.askingPriceAmount ?? undefined,
         priceAmount: record.priceAmount ?? undefined,
         priceCurrency: record.priceCurrency,
         priceOnRequest: record.priceOnRequest,
@@ -143,7 +142,8 @@ export function formatPriceRange(amount: number | undefined, currency: string, o
     { min: 10000, max: 20000 },
     { min: 20000, max: 30000 },
     { min: 30000, max: 50000 },
-    { min: 50000, max: 100000 },
+    { min: 50000, max: 70000 },
+    { min: 70000, max: 100000 },
     { min: 100000, max: 150000 },
     { min: 150000, max: Infinity }
   ];
