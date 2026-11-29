@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Horse, Locale } from "@/types/horse";
-import { HEIGHT_BANDS, bandFor, formatJumpHeight } from "@/lib/levels";
+import { CATALOG_HEIGHT_BANDS, catalogBandFor, formatJumpHeight } from "@/lib/levels";
 import { ageFromDob, formatPriceRange } from "@/lib/horses";
 
 /**
@@ -26,8 +26,8 @@ export default function SelectionExplorer({
 }) {
   const YOUNG_HORSES_ID = "young-horses";
   const displayBands = [
-    { id: YOUNG_HORSES_ID, minCm: 80, maxCm: 115, label: "Young Horses" },
-    ...HEIGHT_BANDS
+    { id: YOUNG_HORSES_ID, minCm: 0, maxCm: 0, label: "Young Horses" },
+    ...CATALOG_HEIGHT_BANDS
   ];
 
   const byBand = useMemo(() => {
@@ -35,7 +35,7 @@ export default function SelectionExplorer({
     for (const band of displayBands) map.set(band.id, []);
     for (const horse of horses) {
       if (horse.isYoungHorse) map.get(YOUNG_HORSES_ID)?.push(horse);
-      map.get(bandFor(horse.jumpHeightCm).id)?.push(horse);
+      map.get(catalogBandFor(horse.jumpHeightCm).id)?.push(horse);
     }
     return map;
   }, [horses]);
