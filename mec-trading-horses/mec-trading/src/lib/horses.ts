@@ -49,6 +49,7 @@ export async function listHorses() {
         competitionLevel: record.competitionLevel ?? undefined,
         registrationNo: record.registrationNo ?? undefined,
         passportNo: record.passportNo ?? undefined,
+        askingPriceAmount: record.askingPriceAmount ?? undefined,
         priceAmount: record.priceAmount ?? undefined,
         priceCurrency: record.priceCurrency,
         priceOnRequest: record.priceOnRequest,
@@ -124,15 +125,15 @@ export function ageFromDob(dob: string) {
   return Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
 }
 
+export function formatMoneyK(amount: number, currency: string, locale: Locale) {
+  return new Intl.NumberFormat(locale === "ar" ? "ar-EG" : locale, { style: "currency", currency, notation: "compact", compactDisplay: "short", maximumFractionDigits: 0 }).format(amount).replace(/k/gi, "K");
+}
+
 export function formatPrice(amount: number | undefined, currency: string, onRequest: boolean, locale: Locale) {
   if (onRequest || amount === undefined) {
     return null;
   }
-  return new Intl.NumberFormat(locale === "ar" ? "ar-EG" : locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0
-  }).format(amount);
+  return formatMoneyK(amount, currency, locale);
 }
 
 export function formatPriceRange(amount: number | undefined, currency: string, onRequest: boolean, locale: Locale) {
@@ -148,12 +149,7 @@ export function formatPriceRange(amount: number | undefined, currency: string, o
   ];
   const range = ranges.find((r) => amount >= r.min && (r.max === Infinity || amount < r.max));
   if (!range) return null;
-  const format = (value: number) =>
-    new Intl.NumberFormat(locale === "ar" ? "ar-EG" : locale, {
-      style: "currency",
-      currency,
-      maximumFractionDigits: 0
-    }).format(value);
+  const format = (value: number) => formatMoneyK(value, currency, locale);
   return range.max === Infinity ? format(range.min) + "+" : format(range.min) + " – " + format(range.max);
 }
 
