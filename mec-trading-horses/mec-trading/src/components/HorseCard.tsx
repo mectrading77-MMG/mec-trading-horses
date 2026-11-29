@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Horse, Locale } from "@/types/horse";
 import { ageFromDob, formatPriceRange } from "@/lib/horses";
-import { formatJumpHeight } from "@/lib/levels";
+import { catalogBandFor } from "@/lib/levels";
 import InquiryOptions from "@/components/InquiryOptions";
 import FavoriteStar from "@/components/FavoriteStar";
 
@@ -48,7 +48,7 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
             {dict.horse.statusLabel[horse.status]}
           </span>
           <span className="absolute bottom-4 left-4 bg-ivory/95 px-3 py-1 font-display text-sm italic text-charcoal">
-            {formatJumpHeight(horse.jumpHeightCm)}
+            {catalogBandFor(horse.jumpHeightCm).label}
           </span>
         </div>
 
@@ -77,7 +77,7 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
             </div>
             <div className="min-w-0">
               <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.level}</dt>
-              <dd className="mt-1 text-sm leading-snug text-charcoal">{formatJumpHeight(horse.jumpHeightCm)}</dd>
+              <dd className="mt-1 text-sm leading-snug text-charcoal">{catalogBandFor(horse.jumpHeightCm).label}</dd>
             </div>
             <div className="min-w-0">
               <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal/45">{dict.horse.location}</dt>
