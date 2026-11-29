@@ -22,6 +22,17 @@ export const HEIGHT_BANDS: HeightBand[] = [
   { id: "150", minCm: 148, maxCm: 999, label: "1.50 m +" }
 ];
 
+/** Catalogue bands: combine 0.80 m through 1.15 m into one selectable range. */
+export const CATALOG_HEIGHT_BANDS: HeightBand[] = [
+  { id: "80-115", minCm: 80, maxCm: 117, label: "0.80–1.15 m" },
+  ...HEIGHT_BANDS.filter((band) => band.minCm > 117)
+];
+
+export function catalogBandFor(jumpHeightCm: number): HeightBand {
+  return CATALOG_HEIGHT_BANDS.find((band) => jumpHeightCm >= band.minCm && jumpHeightCm <= band.maxCm)
+    ?? CATALOG_HEIGHT_BANDS[CATALOG_HEIGHT_BANDS.length - 1];
+}
+
 export function bandFor(jumpHeightCm: number): HeightBand {
   return HEIGHT_BANDS.find((b) => jumpHeightCm >= b.minCm && jumpHeightCm <= b.maxCm) ?? HEIGHT_BANDS[HEIGHT_BANDS.length - 1];
 }
