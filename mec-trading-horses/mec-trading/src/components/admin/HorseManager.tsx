@@ -90,7 +90,7 @@ export default function HorseManager() {
         <div className="overflow-x-auto border border-charcoal-line bg-white">
           <table className="w-full min-w-[1050px] border-collapse text-sm">
             <thead><tr className="border-b border-charcoal-line bg-ivory-dim font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/50">
-              <th className="px-4 py-3 text-left">Name</th><th className="px-4 py-3 text-left">Breed</th><th className="px-4 py-3 text-left">Age</th><th className="px-4 py-3 text-left">Level</th><th className="px-4 py-3 text-left">Asking Price (Admin)</th><th className="px-4 py-3 text-left">Selling Price</th><th className="px-4 py-3 text-left">Status</th><th className="px-4 py-3 text-left">Media</th><th className="px-4 py-3 text-right">Actions</th>
+              <th className="px-4 py-3 text-left">Name</th><th className="px-4 py-3 text-left">Breed</th><th className="px-4 py-3 text-left">Age</th><th className="px-4 py-3 text-left">Classe</th><th className="px-4 py-3 text-left">Asking Price (Admin)</th><th className="px-4 py-3 text-left">Selling Price</th><th className="px-4 py-3 text-left">Status</th><th className="px-4 py-3 text-left">Media</th><th className="px-4 py-3 text-right">Actions</th>
             </tr></thead>
             <tbody>{visibleHorses.map((horse) => {
               const name = horse.translations.find((t) => t.locale === locale)?.name ?? horse.translations.find((t) => t.locale === "en")?.name ?? horse.slug;
