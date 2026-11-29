@@ -107,92 +107,63 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: "Could not update horse media" }, { status: 500 });
     }
   }
-  const statusUpdate = z.object({
-    horseSlug: z.string().min(1),
-    status: z.enum(["AVAILABLE", "RESERVED", "SOLD", "ARCHIVED"])
-  }).safeParse(body);
-  if (!statusUpdate.success) {
-    const fullUpdate = z.object({ horseSlug: z.string().min(1), ...HorseInputSchema.partial().shape }).safeParse(body);
-    if (!fullUpdate.success) return NextResponse.json({ error: fullUpdate.error.flatten() }, { status: 400 });
-    const { horseSlug, ...input } = fullUpdate.data;
-    try {
-      const existing = await db.horse.findUniqueOrThrow({ where: { slug: horseSlug }, select: { id: true } });
-      const horse = await db.horse.update({
-        where: { slug: horseSlug },
-        data: {
-          breed: input.breed,
-          sex: input.sex,
-          dateOfBirth: input.dateOfBirth ? new Date(input.dateOfBirth) : undefined,
-          heightCm: input.heightCm,
-          color: input.color,
-          jumpHeightCm: input.jumpHeightCm,
-          isYoungHorse: input.isYoungHorse,
-          maxHeightJumpedCm: input.maxHeightJumpedCm,
-          competitionLevel: input.competitionLevel,
-          askingPriceAmount: input.askingPriceAmount,
-          priceAmount: input.priceAmount,
-          priceCurrency: input.priceCurrency,
-          priceOnRequest: input.priceOnRequest ?? (input.priceAmount === undefined ? undefined : false),
-          status: input.status,
-          locationLabel: input.locationLabel,
-          registrationNo: input.registrationNo,
-          passportNo: input.passportNo,
-          featuredOnHome: input.featuredOnHome,
-          documentsPublic: input.documentsPublic,
-          trustVetDocs: input.trustVetDocs,
-          trustXrays: input.trustXrays,
-          trustPedigreeDocs: input.trustPedigreeDocs,
-          trustTransport: input.trustTransport,
-          pedigreeEntries: (input.sireName !== undefined || input.damName !== undefined || input.sireSireName !== undefined || input.damSireName !== undefined)
-            ? {
-                deleteMany: { position: { in: ["sire", "dam", "sire.sire", "dam.sire"] } },
-                create: [
-                  ...(input.sireName ? [{ position: "sire", name: input.sireName }] : []),
-                  ...(input.damName ? [{ position: "dam", name: input.damName }] : []),
-                  ...(input.sireSireName ? [{ position: "sire.sire", name: input.sireSireName }] : []),
-                  ...(input.damSireName ? [{ position: "dam.sire", name: input.damSireName }] : [])
-                ]
-              }
-            : undefined,
-          translations: (input.nameEn !== undefined || input.positioning !== undefined || input.personality !== undefined || input.training !== undefined || input.strengths !== undefined || input.experience !== undefined || input.suitability !== undefined || input.potential !== undefined || input.idealRider !== undefined)
-            ? { upsert: {
-                where: { horseId_locale: { horseId: existing.id, locale: "en" } },
-                create: { locale: "en", name: input.nameEn ?? "Unnamed horse", positioning: input.positioning ?? "", personality: input.personality, training: input.training, strengths: input.strengths, experience: input.experience, suitability: input.suitability, potential: input.potential, idealRider: input.idealRider },
-                update: { name: input.nameEn, positioning: input.positioning, personality: input.personality, training: input.training, strengths: input.strengths, experience: input.experience, suitability: input.suitability, potential: input.potential, idealRider: input.idealRider }
-              } }
-            : undefined
-        },
-        select: { slug: true, status: true }
-      });
-      return NextResponse.json({ ok: true, horse });
-    } catch (error) {
-      console.error("Horse update failed:", error);
-      return NextResponse.json({ error: "Horse not found or database unavailable" }, { status: 500 });
-    }
-  }
-
+  const fullUpdate = z.object({ horseSlug: z.string().min(1), ...HorseInputSchema.partial().shape }).safeParse(body);
+  if (!fullUpdate.success) return NextResponse.json({ error: fullUpdate.error.flatten() }, { status: 400 });
+  const { horseSlug, ...input } = fullUpdate.data;
   try {
+    const existing = await db.horse.findUniqueOrThrow({ where: { slug: horseSlug }, select: { id: true } });
     const horse = await db.horse.update({
-      where: { slug: statusUpdate.data.horseSlug },
-      data: { status: statusUpdate.data.status },
+      where: { slug: horseSlug },
+      data: {
+        breed: input.breed,
+        sex: input.sex,
+        dateOfBirth: input.dateOfBirth ? new Date(input.dateOfBirth) : undefined,
+        heightCm: input.heightCm,
+        color: input.color,
+        jumpHeightCm: input.jumpHeightCm,
+        isYoungHorse: input.isYoungHorse,
+        maxHeightJumpedCm: input.maxHeightJumpedCm,
+        competitionLevel: input.competitionLevel,
+        askingPriceAmount: input.askingPriceAmount,
+        priceAmount: input.priceAmount,
+        priceCurrency: input.priceCurrency,
+        priceOnRequest: input.priceOnRequest ?? (input.priceAmount === undefined ? undefined : false),
+        status: input.status,
+        locationLabel: input.locationLabel,
+        registrationNo: input.registrationNo,
+        passportNo: input.passportNo,
+        featuredOnHome: input.featuredOnHome,
+        documentsPublic: input.documentsPublic,
+        trustVetDocs: input.trustVetDocs,
+        trustXrays: input.trustXrays,
+        trustPedigreeDocs: input.trustPedigreeDocs,
+        trustTransport: input.trustTransport,
+        pedigreeEntries: (input.sireName !== undefined || input.damName !== undefined || input.sireSireName !== undefined || input.damSireName !== undefined)
+          ? {
+              deleteMany: { position: { in: ["sire", "dam", "sire.sire", "dam.sire"] } },
+              create: [
+                ...(input.sireName ? [{ position: "sire", name: input.sireName }] : []),
+                ...(input.damName ? [{ position: "dam", name: input.damName }] : []),
+                ...(input.sireSireName ? [{ position: "sire.sire", name: input.sireSireName }] : []),
+                ...(input.damSireName ? [{ position: "dam.sire", name: input.damSireName }] : [])
+              ]
+            }
+          : undefined,
+        translations: (input.nameEn !== undefined || input.positioning !== undefined || input.personality !== undefined || input.training !== undefined || input.strengths !== undefined || input.experience !== undefined || input.suitability !== undefined || input.potential !== undefined || input.idealRider !== undefined)
+          ? { upsert: {
+              where: { horseId_locale: { horseId: existing.id, locale: "en" } },
+              create: { locale: "en", name: input.nameEn ?? "Unnamed horse", positioning: input.positioning ?? "", personality: input.personality, training: input.training, strengths: input.strengths, experience: input.experience, suitability: input.suitability, potential: input.potential, idealRider: input.idealRider },
+              update: { name: input.nameEn, positioning: input.positioning, personality: input.personality, training: input.training, strengths: input.strengths, experience: input.experience, suitability: input.suitability, potential: input.potential, idealRider: input.idealRider }
+            } }
+          : undefined
+      },
       select: { slug: true, status: true }
     });
     return NextResponse.json({ ok: true, horse });
   } catch (error) {
-    console.error("Horse status update failed:", error);
+    console.error("Horse update failed:", error);
     return NextResponse.json({ error: "Horse not found or database unavailable" }, { status: 500 });
   }
-}
-
-export async function POST(request: NextRequest) {
-  const session = await getSession();
-  if (!session) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
-  const body = await request.json().catch(() => null);
-  const parsed = HorseInputSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
-  const data = parsed.data;
-  const baseSlug = slugify(data.nameEn);
-  const slug = baseSlug || `horse-${Date.now()}`;
 
   try {
     const horse = await db.horse.create({
