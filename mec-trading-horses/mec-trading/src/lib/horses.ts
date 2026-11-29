@@ -45,6 +45,7 @@ export async function listHorses() {
         heightCm: record.heightCm ?? undefined,
         color: record.color,
         jumpHeightCm: record.jumpHeightCm,
+        isYoungHorse: record.isYoungHorse,
         maxHeightJumpedCm: record.maxHeightJumpedCm ?? undefined,
         competitionLevel: record.competitionLevel ?? undefined,
         registrationNo: record.registrationNo ?? undefined,
