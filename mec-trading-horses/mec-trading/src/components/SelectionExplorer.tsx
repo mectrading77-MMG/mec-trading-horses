@@ -27,17 +27,15 @@ export default function SelectionExplorer({
   const YOUNG_HORSES_ID = "young-horses";
   const displayBands = [
     { id: YOUNG_HORSES_ID, minCm: 80, maxCm: 115, label: "Young Horses" },
-    ...HEIGHT_BANDS.filter((band) => band.minCm > 115)
+    ...HEIGHT_BANDS
   ];
 
   const byBand = useMemo(() => {
     const map = new Map<string, Horse[]>();
     for (const band of displayBands) map.set(band.id, []);
     for (const horse of horses) {
-      const bandId = horse.jumpHeightCm >= 80 && horse.jumpHeightCm <= 115
-        ? YOUNG_HORSES_ID
-        : bandFor(horse.jumpHeightCm).id;
-      map.get(bandId)?.push(horse);
+      if (horse.isYoungHorse) map.get(YOUNG_HORSES_ID)?.push(horse);
+      map.get(bandFor(horse.jumpHeightCm).id)?.push(horse);
     }
     return map;
   }, [horses]);
@@ -83,7 +81,7 @@ export default function SelectionExplorer({
           return (
             <li key={b.id}>
               <Link
-                href={`/${locale}/horses-for-sale?level=${b.id}`}
+                href={b.id === YOUNG_HORSES_ID ? `/${locale}/horses-for-sale?youngHorses=true` : `/${locale}/horses-for-sale?level=${b.id}`}
                 onMouseEnter={() => setActive(b.id)}
                 onFocus={() => setActive(b.id)}
                 onTouchStart={() => setActive(b.id)}
@@ -95,7 +93,7 @@ export default function SelectionExplorer({
                     isActive ? "text-gold" : "text-ivory/55 group-hover:text-ivory"
                   }`}
                 >
-                  {b.id === YOUNG_HORSES_ID ? ({ en: "Young Horses · 0.80–1.15 m", fr: "Jeunes chevaux · 0,80–1,15 m", ar: "الخيول الصغيرة · 0.80–1.15 م" } as Record<Locale, string>)[locale] : b.label}
+                  {b.id === YOUNG_HORSES_ID ? ({ en: "Young Horses", fr: "Jeunes chevaux", ar: "الخيول الصغيرة" } as Record<Locale, string>)[locale] : b.label}
                 </span>
                 <span className="ms-auto font-mono text-[10px] uppercase tracking-eyebrow text-ivory/35">
                   {(count === 1 ? dict.bands.countOne : dict.bands.count).replace("{count}", String(count))}
