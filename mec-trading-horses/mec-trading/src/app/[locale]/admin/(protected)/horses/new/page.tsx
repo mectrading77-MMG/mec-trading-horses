@@ -190,17 +190,9 @@ export default function NewHorsePage() {
           <h2 className="font-display text-lg italic text-charcoal">Description (English)</h2>
           <div className="mt-4 grid gap-5">
             <Field label="Positioning statement"><textarea name="positioning" rows={2} className={inputClass} /></Field>
-            <Field label="Personality"><textarea name="personality" rows={2} className={inputClass} /></Field>
-            <Field label="Training"><textarea name="training" rows={2} className={inputClass} /></Field>
-            <Field label="Strengths"><textarea name="strengths" rows={2} className={inputClass} /></Field>
-            <Field label="Experience"><textarea name="experience" rows={2} className={inputClass} /></Field>
-            <Field label="Suitability"><textarea name="suitability" rows={2} className={inputClass} /></Field>
-            <Field label="Potential"><textarea name="potential" rows={2} className={inputClass} /></Field>
-            <Field label="Ideal Rider"><textarea name="idealRider" rows={2} className={inputClass} /></Field>
-          </div>
+                        </div>
           <p className="mt-3 text-xs text-charcoal/40">
-            French and Arabic versions of this description are added in a second step once the horse
-            is created, so you can dictate or paste each language separately.
+            French and Arabic versions of the positioning statement can be added after the horse is created.
           </p>
         </section>
 
