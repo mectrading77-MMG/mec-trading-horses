@@ -59,6 +59,10 @@ export default function NewHorsePage() {
     const heightMeters = String(payload.heightCm ?? "").trim();
     payload.heightCm = heightMeters === "" ? "" : String(Math.round(Number(heightMeters.replace(",", ".")) * 100));
     payload.isYoungHorse = form.get("isYoungHorse") === "on";
+    const ageYears = Number(form.get("ageYears"));
+    const birthDate = new Date();
+    birthDate.setFullYear(birthDate.getFullYear() - ageYears);
+    payload.dateOfBirth = birthDate.toISOString();
 
     const res = await fetch("/api/admin/horses", {
       method: "POST",
@@ -134,7 +138,7 @@ export default function NewHorsePage() {
               <option value="GELDING">Gelding</option>
             </select>
           </Field>
-          <Field label="Date of Birth"><input type="date" name="dateOfBirth" className={inputClass} /></Field>
+          <Field label="Horse Age (years)"><input required type="number" name="ageYears" min="0" max="40" step="1" placeholder="e.g. 7" className={inputClass} /></Field>
 
           <Field label="Height at withers (m)"><input type="number" name="heightCm" inputMode="decimal" min="0.8" max="2.5" step="0.01" placeholder="1.66" className={inputClass} /><span className="text-xs text-charcoal/45">Enter metres, e.g. 1.66. Saved as 166 cm.</span></Field>
 
