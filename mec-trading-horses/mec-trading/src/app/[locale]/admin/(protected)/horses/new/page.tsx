@@ -142,7 +142,7 @@ export default function NewHorsePage() {
 
           <Field label="Height at withers (m)"><input type="number" name="heightCm" inputMode="decimal" min="0.8" max="2.5" step="0.01" placeholder="1.66" className={inputClass} /><span className="text-xs text-charcoal/45">Enter metres, e.g. 1.66. Saved as 166 cm.</span></Field>
 
-          <Field label="Jumping height (level offered at)">
+          <Field label="Jumping height (Classe)">
             <select name="jumpHeightCm" className={inputClass} defaultValue="">
               <option value="">Select jumping height (optional)</option>
               {CATALOG_HEIGHT_BANDS.map((b) => (
