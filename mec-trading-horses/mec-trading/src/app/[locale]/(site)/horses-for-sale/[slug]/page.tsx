@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import type { Locale } from "@/types/horse";
 import { getDictionary } from "@/i18n/config";
 import { getHorse, listHorses, ageFromDob, formatPriceRange, heightHands } from "@/lib/horses";
@@ -110,6 +111,16 @@ export default async function HorseDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+
+      <div className="mx-auto max-w-editorial px-6 pt-6 lg:px-10">
+        <Link
+          href={`/${params.locale}/horses-for-sale`}
+          className="inline-flex min-h-11 items-center gap-2 border border-charcoal-line px-4 py-2 font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/70 transition-colors hover:border-gold hover:text-gold"
+        >
+          <span aria-hidden="true">←</span>
+          {params.locale === "fr" ? "Retour au catalogue" : params.locale === "ar" ? "العودة إلى الكتالوج" : "Back to Catalogue"}
+        </Link>
+      </div>
 
       <HorseGallery
         media={horse.media}
