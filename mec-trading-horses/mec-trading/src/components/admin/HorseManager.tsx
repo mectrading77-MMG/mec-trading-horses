@@ -8,7 +8,7 @@ import { catalogBandFor } from "@/lib/levels";
 
 type AdminHorse = {
   id: string; slug: string; breed: string; sex: string; dateOfBirth: string;
-  jumpHeightCm: number; priceAmount: number | null; askingPriceAmount: number | null; priceCurrency: string;
+  jumpHeightCm: number; isYoungHorse?: boolean; priceAmount: number | null; askingPriceAmount: number | null; priceCurrency: string;
   priceOnRequest: boolean; status: string; featuredOnHome: boolean;
   translations: { locale: string; name: string }[];
   media: { id: string; type: string; url: string }[];
