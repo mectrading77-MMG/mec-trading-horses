@@ -40,7 +40,7 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
             label={locale === "fr" ? `Partager ${t.name}` : locale === "ar" ? `مشاركة ${t.name}` : `Share ${t.name}`}
             copiedLabel={locale === "fr" ? "Lien copié" : locale === "ar" ? "تم نسخ الرابط" : "Link copied"}
             errorLabel={locale === "fr" ? "Impossible de partager" : locale === "ar" ? "تعذرت المشاركة" : "Unable to share"}
-            shareUrl={`/${locale}/horses-for-sale/${horse.slug}`}
+            shareUrl={`/${locale}/horses-for-sale/${horse.slug}?share=cover-v2`}
             compact
           />
           {cover && (
