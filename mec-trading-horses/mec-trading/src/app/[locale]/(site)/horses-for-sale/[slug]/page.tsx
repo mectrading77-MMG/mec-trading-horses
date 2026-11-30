@@ -33,15 +33,27 @@ export async function generateMetadata({
   if (!horse) return {};
   const t = horse.translations[params.locale] ?? horse.translations.en;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mechorses.com";
+  const coverImage = horse.media.find((media) => media.isCover) ?? horse.media.find((media) => media.type === "IMAGE") ?? horse.media[0];
+  const shareImageUrl = coverImage?.url
+    ? new URL(coverImage.url, siteUrl).toString()
+    : new URL("/og-image.jpg", siteUrl).toString();
 
   return {
     title: `${t.name} — ${horse.breed}`,
     description: t.positioning,
     alternates: localizedAlternates(params.locale, `/horses-for-sale/${horse.slug}`),
     openGraph: {
+      type: "website",
+      url: `${siteUrl}/${params.locale}/horses-for-sale/${horse.slug}`,
       title: t.name,
       description: t.positioning,
-      images: horse.media[0] ? [{ url: horse.media[0].url }] : undefined
+      images: [{ url: shareImageUrl, alt: t.name }]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.name,
+      description: t.positioning,
+      images: [{ url: shareImageUrl, alt: t.name }]
     }
   };
 }
