@@ -7,6 +7,7 @@ import { ageFromDob, formatPriceRange } from "@/lib/horses";
 import { catalogBandFor } from "@/lib/levels";
 import InquiryOptions from "@/components/InquiryOptions";
 import FavoriteStar from "@/components/FavoriteStar";
+import ShareHorseButton from "@/components/ShareHorseButton";
 
 export default function HorseCard({ horse, locale, dict }: { horse: Horse; locale: Locale; dict: any }) {
   const cover = horse.media.find((m) => m.isCover) ?? horse.media[0];
@@ -34,6 +35,14 @@ export default function HorseCard({ horse, locale, dict }: { horse: Horse; local
       >
         <div className="relative aspect-[4/5] overflow-hidden bg-charcoal-soft">
           <FavoriteStar horseId={horse.id} />
+          <ShareHorseButton
+            title={t.name}
+            label={locale === "fr" ? `Partager ${t.name}` : locale === "ar" ? `مشاركة ${t.name}` : `Share ${t.name}`}
+            copiedLabel={locale === "fr" ? "Lien copié" : locale === "ar" ? "تم نسخ الرابط" : "Link copied"}
+            errorLabel={locale === "fr" ? "Impossible de partager" : locale === "ar" ? "تعذرت المشاركة" : "Unable to share"}
+            shareUrl={`/${locale}/horses-for-sale/${horse.slug}`}
+            compact
+          />
           {cover && (
             <Image
               src={cover.url}
