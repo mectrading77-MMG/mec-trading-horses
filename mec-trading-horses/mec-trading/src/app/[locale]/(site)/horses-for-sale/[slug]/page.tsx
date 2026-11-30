@@ -33,7 +33,7 @@ export async function generateMetadata({
   if (!horse) return {};
   const t = horse.translations[params.locale] ?? horse.translations.en;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mechorses.com";
-  const coverImage = horse.media.find((media) => media.isCover) ?? horse.media.find((media) => media.type === "PHOTO") ?? horse.media[0];
+  const coverImage = horse.media.find((media) => media.isCover && media.type === "PHOTO") ?? horse.media.find((media) => media.type === "PHOTO");
   const shareImageUrl = coverImage?.url
     ? new URL(coverImage.url, siteUrl).toString()
     : new URL("/og-image.jpg", siteUrl).toString();
@@ -44,10 +44,10 @@ export async function generateMetadata({
     alternates: localizedAlternates(params.locale, `/horses-for-sale/${horse.slug}`),
     openGraph: {
       type: "website",
-      url: `${siteUrl}/${params.locale}/horses-for-sale/${horse.slug}?share=cover-v2`,
+      url: `${siteUrl}/${params.locale}/horses-for-sale/${horse.slug}?share=cover-v3`,
       title: t.name,
       description: t.positioning,
-      images: [{ url: shareImageUrl, alt: t.name }]
+      images: [{ url: shareImageUrl, secureUrl: shareImageUrl, width: 1200, height: 630, type: "image/png", alt: t.name }]
     },
     twitter: {
       card: "summary_large_image",
