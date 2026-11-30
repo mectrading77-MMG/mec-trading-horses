@@ -161,6 +161,7 @@ export default async function HorseDetailPage({
                     label={params.locale === "fr" ? "Partager" : params.locale === "ar" ? "مشاركة" : "Share"}
                     copiedLabel={params.locale === "fr" ? "Lien copié" : params.locale === "ar" ? "تم نسخ الرابط" : "Link copied"}
                     errorLabel={params.locale === "fr" ? "Impossible de partager" : params.locale === "ar" ? "تعذرت المشاركة" : "Unable to share"}
+                    shareUrl={`/${params.locale}/horses-for-sale/${horse.slug}?share=cover-v2`}
                   />
                 </div>
               </div>
