@@ -44,7 +44,7 @@ export async function generateMetadata({
     alternates: localizedAlternates(params.locale, `/horses-for-sale/${horse.slug}`),
     openGraph: {
       type: "website",
-      url: `${siteUrl}/${params.locale}/horses-for-sale/${horse.slug}`,
+      url: `${siteUrl}/${params.locale}/horses-for-sale/${horse.slug}?share=cover-v2`,
       title: t.name,
       description: t.positioning,
       images: [{ url: shareImageUrl, alt: t.name }]
