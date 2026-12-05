@@ -16,8 +16,7 @@ export default async function AdminLayout({
 
   // Defence in depth: middleware already redirects unauthenticated requests
   // away from every /admin/* route except /admin/login, but that check only
-  // looks at cookie *presence*. This verifies the JWT signature itself, so a
-  // forged or expired cookie still can't render the dashboard.
+  // looks at cookie presence. This verifies the JWT signature itself.
   if (!session) {
     redirect(`/${params.locale}/admin/login`);
   }
@@ -28,7 +27,8 @@ export default async function AdminLayout({
   const links = [
     { href: base, label: dict.admin.dashboard },
     { href: `${base}/horses`, label: dict.admin.horses },
-    { href: `${base}/inquiries`, label: dict.admin.inquiries }
+    { href: `${base}/inquiries`, label: dict.admin.inquiries },
+    { href: `${base}/analytics`, label: "Statistics" }
   ];
 
   return (
@@ -57,7 +57,7 @@ export default async function AdminLayout({
       <div className="flex-1">
         <header className="border-b border-charcoal-line px-4 py-4 lg:hidden">
           <div className="flex items-center justify-between"><span className="font-display text-lg italic text-charcoal">MEC Horses Admin</span><SignOutButton label={dict.admin.signOut} locale={params.locale} /></div>
-          <nav aria-label="Admin navigation" className="mt-4 grid grid-cols-3 gap-2">{links.map((l) => <Link key={l.href} href={l.href} className="rounded border border-charcoal-line bg-white px-2 py-3 text-center text-[11px] font-semibold text-charcoal hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">{l.label}</Link>)}</nav>
+          <nav aria-label="Admin navigation" className="mt-4 grid grid-cols-4 gap-2">{links.map((l) => <Link key={l.href} href={l.href} className="rounded border border-charcoal-line bg-white px-2 py-3 text-center text-[11px] font-semibold text-charcoal hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">{l.label}</Link>)}</nav>
         </header>
         <div className="p-6 lg:p-10">{children}</div>
       </div>
