@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { locales, dirFor, getDictionary } from "@/i18n/config";
 import type { Locale } from "@/types/horse";
@@ -84,6 +85,7 @@ export default async function LocaleLayout({
         }}
       />
       {children}
+      <Analytics />
     </body>
     </html>
   );
