@@ -7,7 +7,7 @@ import { ageFromDob, formatMoneyK } from "@/lib/horses";
 import { catalogBandFor } from "@/lib/levels";
 
 type AdminHorse = {
-  id: string; slug: string; breed: string; sex: string; dateOfBirth: string;
+  id: string; slug: string; animalType?: "HORSE" | "PONY"; breed: string; sex: string; dateOfBirth: string;
   jumpHeightCm: number; isYoungHorse?: boolean; priceAmount: number | null; askingPriceAmount: number | null; priceCurrency: string;
   priceOnRequest: boolean; status: string; featuredOnHome: boolean;
   translations: { locale: string; name: string }[];
@@ -89,16 +89,16 @@ export default function HorseManager() {
         <div className="border border-charcoal-line bg-white p-8 text-sm text-charcoal/60">No horses in the database yet. Add your first horse to get started.</div>
       ) : (
         <div className="overflow-x-auto border border-charcoal-line bg-white">
-          <table className="w-full min-w-[1050px] border-collapse text-sm">
+          <table className="w-full min-w-[1120px] border-collapse text-sm">
             <thead><tr className="border-b border-charcoal-line bg-ivory-dim font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/50">
-              <th className="px-4 py-3 text-left">Name</th><th className="px-4 py-3 text-left">Breed</th><th className="px-4 py-3 text-left">Age</th><th className="px-4 py-3 text-left">Classe</th><th className="px-4 py-3 text-left">Asking Price (Admin)</th><th className="px-4 py-3 text-left">Selling Price</th><th className="px-4 py-3 text-left">Status</th><th className="px-4 py-3 text-left">Media</th><th className="px-4 py-3 text-right">Actions</th>
+              <th className="px-4 py-3 text-left">Name</th><th className="px-4 py-3 text-left">Type</th><th className="px-4 py-3 text-left">Breed</th><th className="px-4 py-3 text-left">Age</th><th className="px-4 py-3 text-left">Classe</th><th className="px-4 py-3 text-left">Asking Price (Admin)</th><th className="px-4 py-3 text-left">Selling Price</th><th className="px-4 py-3 text-left">Status</th><th className="px-4 py-3 text-left">Media</th><th className="px-4 py-3 text-right">Actions</th>
             </tr></thead>
             <tbody>{visibleHorses.map((horse) => {
               const name = horse.translations.find((t) => t.locale === locale)?.name ?? horse.translations.find((t) => t.locale === "en")?.name ?? horse.slug;
               const archived = horse.status === "ARCHIVED";
               return <tr key={horse.id} className="border-b border-charcoal-line/60">
                 <td className="px-4 py-3 font-display italic text-charcoal"><Link href={`/${locale}/admin/horses/${encodeURIComponent(horse.slug)}`} className="inline-flex min-h-10 items-center text-gold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">{name}</Link></td>
-                <td className="px-4 py-3 text-charcoal/70">{horse.breed}</td>
+                <td className="px-4 py-3 text-charcoal/70">{horse.animalType === "PONY" ? "Pony" : "Horse"}</td><td className="px-4 py-3 text-charcoal/70">{horse.breed}</td>
                 <td className="px-4 py-3 text-charcoal/70">{ageFromDob(horse.dateOfBirth)} years</td>
                 <td className="px-4 py-3 text-charcoal/70">{horse.isYoungHorse ? "Young Horse" : catalogBandFor(Number(horse.jumpHeightCm)).label}</td>
                 <td className="px-4 py-3 text-charcoal/70">{horse.askingPriceAmount == null ? "—" : formatMoneyK(horse.askingPriceAmount, horse.priceCurrency, locale as "en" | "fr" | "ar")}</td><td className="px-4 py-3 text-charcoal/70">{horse.priceOnRequest || horse.priceAmount == null ? "On request" : formatMoneyK(horse.priceAmount, horse.priceCurrency, locale as "en" | "fr" | "ar")}</td>
