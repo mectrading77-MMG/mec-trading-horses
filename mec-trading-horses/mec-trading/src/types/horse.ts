@@ -2,6 +2,7 @@ export type Locale = "ar" | "en" | "fr";
 
 export type HorseStatus = "AVAILABLE" | "RESERVED" | "SOLD" | "ARCHIVED";
 export type HorseSex = "MARE" | "STALLION" | "GELDING";
+export type AnimalType = "HORSE" | "PONY";
 
 export interface HorseTranslation {
   locale: Locale;
@@ -73,6 +74,7 @@ export interface XraySet {
 export interface Horse {
   id: string;
   slug: string;
+  animalType: AnimalType;
   breed: string;
   sex: HorseSex;
   dateOfBirth: string;
