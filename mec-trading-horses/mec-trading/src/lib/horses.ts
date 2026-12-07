@@ -39,6 +39,7 @@ export async function listHorses() {
       return {
         id: record.id,
         slug: record.slug,
+        animalType: record.animalType,
         breed: record.breed,
         sex: record.sex,
         dateOfBirth: record.dateOfBirth.toISOString(),
