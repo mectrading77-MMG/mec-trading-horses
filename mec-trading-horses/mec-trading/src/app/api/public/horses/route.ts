@@ -11,7 +11,7 @@ export async function GET() {
       orderBy: [{ featuredOnHome: "desc" }, { updatedAt: "desc" }]
     });
     const safeHorses = horses.map((horse) => ({
-      id: horse.id, slug: horse.slug, breed: horse.breed, sex: horse.sex,
+      id: horse.id, slug: horse.slug, animalType: horse.animalType, breed: horse.breed, sex: horse.sex,
       dateOfBirth: horse.dateOfBirth.toISOString(), heightCm: horse.heightCm, color: horse.color,
       jumpHeightCm: horse.jumpHeightCm, maxHeightJumpedCm: horse.maxHeightJumpedCm,
       competitionLevel: horse.competitionLevel, priceAmount: horse.priceAmount,
