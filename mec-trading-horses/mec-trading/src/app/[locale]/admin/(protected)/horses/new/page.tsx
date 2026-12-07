@@ -129,8 +129,7 @@ export default function NewHorsePage() {
 
       <form onSubmit={onSubmit} className="mt-8 space-y-10">
         <section className="grid gap-5 sm:grid-cols-2">
-          <Field label="Name (English)"><input name="nameEn" className={inputClass} /></Field>
-          <Field label="Type"><select required name="horseType" className={inputClass} defaultValue="HORSE"><option value="HORSE">Horse</option><option value="PONY">Pony</option></select></Field>
+          <Field label="Horse Name (English)"><input name="nameEn" className={inputClass} /></Field>
           <Field label="Breed"><select name="breed" className={inputClass} defaultValue=""><option value="">Select breed (optional)</option>{HORSE_BREEDS.map((breed) => <option key={breed} value={breed}>{breed}</option>)}</select></Field>
 
           <Field label="Sex">
