@@ -44,3 +44,21 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: "Could not update lead" }, { status: 500 });
   }
 }
+
+
+export async function DELETE(request: NextRequest) {
+  const session = await getSession();
+  if (!session) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
+
+  const body = await request.json().catch(() => null);
+  const parsed = z.object({ id: z.string().min(1) }).safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Invalid lead ID" }, { status: 400 });
+
+  try {
+    await db.inquiry.delete({ where: { id: parsed.data.id } });
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("CRM lead deletion failed:", error);
+    return NextResponse.json({ error: "Could not delete lead" }, { status: 500 });
+  }
+}
