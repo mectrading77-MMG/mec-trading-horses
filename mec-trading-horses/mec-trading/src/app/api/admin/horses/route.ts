@@ -8,6 +8,7 @@ const optionalText = z.preprocess((value) => value === "" || value == null ? und
 
 const HorseInputSchema = z.object({
   nameEn: z.string().trim().optional().default("Unnamed horse"),
+  animalType: z.enum(["HORSE", "PONY"]).optional().default("HORSE"),
   breed: z.string().trim().optional().default("Not specified"),
   sex: z.enum(["MARE", "STALLION", "GELDING"]).optional().default("MARE"),
   dateOfBirth: z.string().optional().default("1900-01-01"),
@@ -115,6 +116,7 @@ export async function PATCH(request: NextRequest) {
     const horse = await db.horse.update({
       where: { slug: horseSlug },
       data: {
+        animalType: input.animalType,
         breed: input.breed,
         sex: input.sex,
         dateOfBirth: input.dateOfBirth ? new Date(input.dateOfBirth) : undefined,
@@ -180,6 +182,7 @@ export async function POST(request: NextRequest) {
     const horse = await db.horse.create({
       data: {
         slug,
+        animalType: data.animalType,
         breed: data.breed,
         sex: data.sex,
         dateOfBirth: new Date(data.dateOfBirth),
