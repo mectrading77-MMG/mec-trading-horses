@@ -25,6 +25,7 @@ export default function CatalogClient({
   const [youngHorsesOnly, setYoungHorsesOnly] = useState(Boolean(initialYoungHorses));
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [search, setSearch] = useState(initialSearch ?? "");
+  const [animalType, setAnimalType] = useState("");
   const [breed, setBreed] = useState("");
   const [sex, setSex] = useState("");
   const [color, setColor] = useState("");
@@ -105,6 +106,7 @@ export default function CatalogClient({
         ? list.filter((h) => h.isYoungHorse)
         : list.filter((h) => !h.isYoungHorse && catalogBandFor(h.jumpHeightCm).id === level);
     }
+    if (animalType) list = list.filter((h) => (h.animalType ?? "HORSE") === animalType);
     if (breed) list = list.filter((h) => h.breed === breed);
     if (sex) list = list.filter((h) => h.sex === sex);
     if (color) list = list.filter((h) => h.color === color);
@@ -138,7 +140,7 @@ export default function CatalogClient({
         );
     }
     return list;
-  }, [horses, search, level, youngHorsesOnly, breed, sex, color, location, priceRange, sort, favoritesOnly, favoriteIds]);
+  }, [horses, search, level, youngHorsesOnly, animalType, breed, sex, color, location, priceRange, sort, favoritesOnly, favoriteIds]);
 
   const chip = (active: boolean) =>
     `px-4 py-2 font-mono text-[10px] uppercase tracking-eyebrow border transition-colors duration-400 ${
@@ -157,9 +159,10 @@ export default function CatalogClient({
           </button>
         </div>
         {filtersOpen && <div id="horse-filter-panel" className="mt-5 border border-charcoal-line bg-ivory/60 p-4 sm:p-6">
-          <div className="mb-5 flex items-center justify-between border-b border-charcoal-line pb-3"><h2 className="font-serif text-xl text-charcoal">{locale === "fr" ? "Filtres des chevaux" : locale === "ar" ? "فلاتر الخيول" : "Horse Filters"}</h2><button type="button" onClick={() => { setLevel(""); setYoungHorsesOnly(false); setSearch(""); setBreed(""); setSex(""); setColor(""); setLocation(""); setPriceRange(""); }} className="font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/60 underline decoration-gold underline-offset-4">{locale === "fr" ? "Tout réinitialiser" : locale === "ar" ? "إعادة ضبط الكل" : "Reset All"}</button></div>
+          <div className="mb-5 flex items-center justify-between border-b border-charcoal-line pb-3"><h2 className="font-serif text-xl text-charcoal">{locale === "fr" ? "Filtres des chevaux" : locale === "ar" ? "فلاتر الخيول" : "Horse Filters"}</h2><button type="button" onClick={() => { setLevel(""); setYoungHorsesOnly(false); setAnimalType(""); setSearch(""); setBreed(""); setSex(""); setColor(""); setLocation(""); setPriceRange(""); }} className="font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/60 underline decoration-gold underline-offset-4">{locale === "fr" ? "Tout réinitialiser" : locale === "ar" ? "إعادة ضبط الكل" : "Reset All"}</button></div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <label className="flex flex-col gap-2"><span className="font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/50">{locale === "fr" ? "Catégorie" : locale === "ar" ? "الفئة" : "Category"}</span><select value={youngHorsesOnly ? "young" : ""} onChange={(e) => setYoungHorsesOnly(e.target.value === "young")} className={selectClass}><option value="">{locale === "fr" ? "Tous les chevaux" : locale === "ar" ? "كل الخيول" : "All horses"}</option><option value="young">{locale === "fr" ? "Jeunes chevaux" : locale === "ar" ? "الخيول الصغيرة" : "Young Horses"}</option></select></label>
+            <label className="flex flex-col gap-2"><span className="font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/50">{locale === "fr" ? "Type" : locale === "ar" ? "النوع" : "Animal type"}</span><select value={animalType} onChange={(e) => setAnimalType(e.target.value)} className={selectClass}><option value="">{locale === "fr" ? "Tous" : locale === "ar" ? "الكل" : "All"}</option><option value="HORSE">{locale === "fr" ? "Chevaux" : locale === "ar" ? "خيول" : "Horses"}</option><option value="PONY">{locale === "fr" ? "Poneys" : locale === "ar" ? "بوني" : "Ponies"}</option></select></label>
             <label className="flex flex-col gap-2"><span className="font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/50">{locale === "fr" ? "Hauteur de saut" : locale === "ar" ? "ارتفاع القفز" : "Jumping Height"}</span><select value={level} onChange={(e) => setLevel(e.target.value)} className={selectClass}><option value="">{locale === "fr" ? "Toutes les hauteurs" : locale === "ar" ? "كل الارتفاعات" : "All heights"}</option><option value={YOUNG_HORSE_LEVEL.id}>{YOUNG_HORSE_LEVEL.label} ({counts[YOUNG_HORSE_LEVEL.id] ?? 0})</option>{CATALOG_HEIGHT_BANDS.map((b) => <option key={b.id} value={b.id}>{b.label} ({counts[b.id] ?? 0})</option>)}</select></label>
             <label className="flex flex-col gap-2"><span className="font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/50">{dict.catalog.priceRange}</span><select value={priceRange} onChange={(e) => setPriceRange(e.target.value)} className={selectClass}><option value="">{dict.catalog.allPriceRanges}</option>{PRICE_RANGES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
             <label className="flex flex-col gap-2"><span className="font-mono text-[10px] uppercase tracking-eyebrow text-charcoal/50">{dict.horse.breed}</span><select value={breed} onChange={(e) => setBreed(e.target.value)} className={selectClass}><option value="">{dict.catalog.allBreeds}</option>{generalOptions.breeds.map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
