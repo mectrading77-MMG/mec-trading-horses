@@ -17,11 +17,6 @@ enum HorseStatus {
   ARCHIVED
 }
 
-enum HorseType {
-  HORSE
-  PONY
-}
-
 enum HorseSex {
   MARE
   STALLION
@@ -52,7 +47,6 @@ enum AdminRole {
 model Horse {
   id                String        @id @default(cuid())
   slug              String        @unique
-  horseType         HorseType     @default(HORSE)
   breed             String
   sex               HorseSex
   dateOfBirth       DateTime
