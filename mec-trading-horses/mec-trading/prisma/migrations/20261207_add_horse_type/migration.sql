@@ -1,0 +1,4 @@
+CREATE TYPE "HorseType" AS ENUM ('HORSE', 'PONY');
+
+ALTER TABLE "Horse"
+ADD COLUMN "horseType" "HorseType" NOT NULL DEFAULT 'HORSE';
