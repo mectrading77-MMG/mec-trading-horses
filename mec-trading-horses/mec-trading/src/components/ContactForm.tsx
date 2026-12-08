@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Locale } from "@/types/horse";
 import CountryPhoneFields from "@/components/CountryPhoneFields";
+import { emailLink, whatsappLink } from "@/lib/whatsapp";
 
 const inputClass =
   "w-full border border-charcoal-line bg-transparent px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/40 focus:border-gold";
@@ -45,12 +46,24 @@ export default function ContactForm({
   const [selectedHorse, setSelectedHorse] = useState("");
   const [viewingDate, setViewingDate] = useState("");
   const [sendMethod, setSendMethod] = useState<"email" | "whatsapp" | "">("");
+  const [contactUrls, setContactUrls] = useState<{ whatsapp: string; email: string } | null>(null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
     const form = new FormData(e.currentTarget);
     const payload = Object.fromEntries(form.entries());
+    const contactMessage = [
+      "New MEC HORSES website inquiry",
+      `Name: ${String(payload.name ?? "")}`,
+      `Email: ${String(payload.email ?? "")}`,
+      `Phone: ${String(payload.phone ?? "")}`,
+      `Country: ${String(payload.country ?? "")}`,
+      `Service: ${String(payload.service ?? "")}`,
+      `Horse: ${String(payload.lookingFor || horseName || "—")}`,
+      `Viewing date: ${String(payload.viewingDate || "—")}`,
+      `Message: ${String(payload.message ?? "")}`
+    ].join("\\n");
 
     try {
       const response = await fetch("/api/inquiries", {
@@ -72,6 +85,8 @@ export default function ContactForm({
         })
       });
       if (!response.ok) throw new Error("Could not save inquiry");
+      const subject = `MEC HORSES — ${String(payload.service ?? "Website")} inquiry`;
+      setContactUrls({ whatsapp: whatsappLink(contactMessage), email: emailLink(subject, contactMessage) });
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -83,6 +98,7 @@ export default function ContactForm({
       <div className="border border-hunter bg-hunter/5 p-8 text-center">
         <p className="font-display text-xl italic text-hunter">{dict.form.sentTitle}</p>
         <p className="mt-2 text-sm text-charcoal/60">{dict.form.sentText}</p>
+        {contactUrls && <div className="mt-5 flex flex-wrap justify-center gap-3"><a href={contactUrls.whatsapp} target="_blank" rel="noreferrer" className="bg-[#1f8f55] px-5 py-3 font-mono text-xs uppercase tracking-wider text-white">WhatsApp</a><a href={contactUrls.email} className="border border-hunter px-5 py-3 font-mono text-xs uppercase tracking-wider text-hunter">Email</a></div>}
       </div>
     );
   }
