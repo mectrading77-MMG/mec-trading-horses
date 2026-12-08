@@ -36,7 +36,16 @@ export default function DismissibleDetails({
   }, []);
 
   return (
-    <details ref={detailsRef} className={className}>
+    <details
+      ref={detailsRef}
+      className={className}
+      onClick={(event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest("a, button")) {
+          detailsRef.current?.removeAttribute("open");
+        }
+      }}
+    >
       {children}
     </details>
   );
