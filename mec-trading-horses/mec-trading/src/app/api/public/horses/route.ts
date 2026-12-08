@@ -21,7 +21,7 @@ export async function GET() {
       media: horse.media.map((item) => ({ type: item.type, url: item.url, alt: item.alt, isCover: item.isCover })),
       pedigree: horse.pedigreeEntries, competitionResults: horse.competitionResults
     }));
-    return NextResponse.json({ horses: safeHorses, locales: ["en", "fr", "ar", "de", "nl"] }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
+    return NextResponse.json({ horses: safeHorses, locales: ["en", "fr", "ar"] }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
   } catch (error) {
     console.error("Public horse catalogue API failed:", error);
     return NextResponse.json({ error: "Catalogue temporarily unavailable" }, { status: 503 });
