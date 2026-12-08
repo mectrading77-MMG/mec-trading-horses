@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
       `Horse: ${data.lookingFor || "—"}`,
       `Message: ${data.message}`,
       `Lead ID: ${inquiry.id}`
-    ].join("\\n");
+    ].join("\n");
 
     // Notify through the contact channel selected by the applicant.
     try {
