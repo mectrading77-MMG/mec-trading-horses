@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Locale } from "@/types/horse";
+import CountryPhoneFields from "@/components/CountryPhoneFields";
 
 type Props = { locale: Locale; service: string; serviceTitle: string };
 const copy: Record<Locale, Record<string,string>> = {
@@ -48,9 +49,8 @@ export default function ServiceApplicationForm({locale,service,serviceTitle}:Pro
     <div className="grid gap-4 sm:grid-cols-2">
       <input className={inputClass} name="name" required placeholder={t.name}/>
       <input className={inputClass} name="email" type="email" required placeholder={t.email}/>
-      <input className={inputClass} name="phone" required placeholder={t.phone}/>
-      <input className={inputClass} name="country" required placeholder={t.country}/>
     </div>
+    <CountryPhoneFields locale={locale} inputClass={inputClass} />
     <div className="border-t border-charcoal-line pt-5">
       <p className="mb-4 font-display text-lg italic text-charcoal">{serviceTitle}</p>
       <div className="grid gap-4 sm:grid-cols-2">
