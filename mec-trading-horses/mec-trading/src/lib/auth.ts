@@ -80,7 +80,7 @@ export async function verifyCredentials(email: string, password: string): Promis
     console.error("Admin database authentication failed:", error);
   }
 
-  const ownerEmail = process.env.ADMIN_EMAIL ?? "admin@mechorses.com";
+  const ownerEmail = process.env.ADMIN_EMAIL ?? "Adminmecdash@gmail.com";
   const ownerUsername = (process.env.ADMIN_USERNAME ?? "admin").toLowerCase();
   const ownerPassword = process.env.ADMIN_PASSWORD;
   if (!ownerPassword) return null;
