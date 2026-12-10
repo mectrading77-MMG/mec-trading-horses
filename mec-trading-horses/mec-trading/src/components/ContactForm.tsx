@@ -181,7 +181,7 @@ export default function ContactForm({
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="flex cursor-pointer items-center gap-3 border border-charcoal-line px-4 py-3 text-sm">
             <input required type="radio" name="sendMethod" value="email" checked={sendMethod === "email"} onChange={() => setSendMethod("email")} />
-            <span>{labels.email} — sales@mechorses.com</span>
+            <span>{labels.email} — contact.mechorses@gmail.com</span>
           </label>
           <label className="flex cursor-pointer items-center gap-3 border border-charcoal-line px-4 py-3 text-sm">
             <input required type="radio" name="sendMethod" value="whatsapp" checked={sendMethod === "whatsapp"} onChange={() => setSendMethod("whatsapp")} />
