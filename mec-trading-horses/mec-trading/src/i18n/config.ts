@@ -16,5 +16,9 @@ const dictionaries = {
 };
 
 export async function getDictionary(locale: Locale) {
-  return dictionaries[locale]();
+  // Runtime route params are untrusted: crawlers and malformed URLs can
+  // reach [locale] with a value outside the Locale union. Never invoke an
+  // undefined dictionary loader; fall back safely to English.
+  const loader = dictionaries[locale as keyof typeof dictionaries] ?? dictionaries[defaultLocale];
+  return loader();
 }
