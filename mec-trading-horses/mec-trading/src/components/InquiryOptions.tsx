@@ -24,7 +24,7 @@ export default function InquiryOptions({ horseName, label }: { horseName: string
   }, [open]);
 
   const message = `Hello MEC HORSES, I’m interested in ${horseName}. Please send me more information.`;
-  const email = "mailto:sales@mechorses.com?subject=" + encodeURIComponent("Horse inquiry — " + horseName) + "&body=" + encodeURIComponent(message);
+  const email = "mailto:contact.mechorses@gmail.com?subject=" + encodeURIComponent("Horse inquiry — " + horseName) + "&body=" + encodeURIComponent(message);
 
   return (
     <div ref={rootRef} className="relative inline-block" onClick={(event) => event.stopPropagation()}>
