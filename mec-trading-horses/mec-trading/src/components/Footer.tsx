@@ -35,7 +35,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: any }) 
         <div className="lg:border-e lg:pe-5">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#c5a875]">{labels.contactTitle}</p>
           <div className="mt-3 flex flex-col gap-2 text-xs text-ivory/75 sm:flex-row sm:flex-wrap sm:gap-x-4">
-            <a className="transition-colors hover:text-[#d8bd8d]" href="mailto:sales@mechorses.com">sales@mechorses.com</a>
+            <a className="transition-colors hover:text-[#d8bd8d]" href="mailto:contact.mechorses@gmail.com">contact.mechorses@gmail.com</a>
             <a className="transition-colors hover:text-[#d8bd8d]" href="tel:+33618313530">+33 6 18 31 35 30</a>
           </div>
         </div>
