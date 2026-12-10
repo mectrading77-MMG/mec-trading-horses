@@ -1,4 +1,4 @@
-const CONTACT_EMAIL = "sales@mechorses.com";
+const CONTACT_EMAIL = "contact.mechorses@gmail.com";
 
 export function whatsappLink(message?: string) {
   const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "33618313530";
