@@ -65,7 +65,7 @@ export default async function LocaleLayout({
             name: "MEC Horses",
             legalName: "MEC Trading SAS",
             url: "https://www.mechorses.com",
-            email: "sales@mechorses.com",
+            email: "contact.mechorses@gmail.com",
             telephone: "+33618313530",
             address: {
               "@type": "PostalAddress",
